@@ -1,7 +1,7 @@
 ### Checklist
 
 - [ ] Bump / update `VersionInfo` in `./bin/node/cli/src/lib.rs`. Bump if necessary.
-- [ ] Bump / update `ChainSpec` constructors in `./bin/node/cli/src/chain_spec.rs`.
+- [ ] Bump / update PROTOCOL_ID for `ChainSpec` constructors in `./bin/node/cli/src/chain_spec.rs`.
 - [ ] Bump spec_ and impl_version for `RuntimeVersion` in `./bin/node/runtime/src/lib.rs`.
 - [ ] Bump impl_version for `Configuration` in `./client/service/src/config.rs`.
 - [ ] Update `./CHANGELOG.md`
