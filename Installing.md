@@ -1,0 +1,2 @@
+* Install rust
+* Install nightly
