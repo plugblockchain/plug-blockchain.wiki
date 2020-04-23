@@ -10,6 +10,9 @@ For MacOS (using [Homebrew](https://brew.sh/)):
 brew install openssl cmake llvm
 ```
 
+For Windows
+Follow [this guide provided by substrate.dev](https://substrate.dev/docs/en/overview/getting-started#getting-started-on-windows)
+
 #### 2. Install and set up Rust
 
 1. Install Rust on your machine [here](https://rustup.rs/) 
@@ -22,4 +25,5 @@ rustup default stable
 rustup install nightly
 rustup target add --toolchain=nightly wasm32-unknown-unknown
 ```
+
 
