@@ -4,7 +4,9 @@ Reference: https://docs.microsoft.com/en-us/windows/wsl/
 ### 1. Enable Linux Subsystem
 Open your Windows PowerShell (you may need to run using Administrator Privilege), run this command:
 
-```Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux```
+```
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+```
 
 
 ### 2. Install Ubuntu
@@ -13,18 +15,24 @@ Ubuntu will finish installing after a while and prompt you to create a new Usern
 
 Now you should be able to use Ubuntu via the CLI. To access your HDD, use 
 
-```$cd /mnt/<drive letter>/<path>```
+```
+$cd /mnt/<drive letter>/<path>
+```
 
 Note: To be able to “paste” commands into your Ubunto shell, right-click on the Windows border to open up a menu, select “Properties”, and tick “Use Ctrl+Shift+C/V as Copy/Paste”.
 Selecting “Quick Edit Mode” allows you to paste by right-clicking the console window.
 
 ### 3. Update the native package manager
 
-```sudo apt update```
+```
+sudo apt update
+```
 
 ### 4. Install required tool-chain for Linux
 
-```sudo apt install -y cmake pkg-config libssl-dev git gcc build-essential clang libclang-dev```
+```
+sudo apt install -y cmake pkg-config libssl-dev git gcc build-essential clang libclang-dev
+```
 
 Now your Linux is ready to install Rust.
 [Continue with Installation](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
