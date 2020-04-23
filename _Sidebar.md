@@ -1,6 +1,4 @@
-![Pl^g](https://www.poweredbyplug.com/wp-content/uploads/2019/05/plug_logo.png)
-* [home](https://github.com/plugblockchain/plug-blockchain/wiki)
-
+[![Pl^g](https://www.poweredbyplug.com/wp-content/uploads/2019/05/plug_logo.png)](https://github.com/plugblockchain/plug-blockchain/wiki)
 
 ***
 
@@ -23,3 +21,9 @@
 **API Reference**
 
 * Writing a Runtime Module (coming soon)
+
+***
+
+**External Links**
+
+[Powered by Pl^g](https://www.poweredbyplug.com/)
