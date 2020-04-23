@@ -1,7 +1,6 @@
 [Back](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
 
 For Windows, Plug requires the Linux subsystem to build.
-Reference: https://docs.microsoft.com/en-us/windows/wsl/
 
 ### 1. Enable Linux Subsystem
 Open your Windows PowerShell (you may need to run using Administrator Privilege), run this command:
