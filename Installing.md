@@ -12,7 +12,7 @@ brew install openssl cmake llvm
 
 For Windows
 
-* Follow [this guide provided by substrate.dev](https://substrate.dev/docs/en/overview/getting-started#getting-started-on-windows)
+* Follow [this guide to setup your Linux subsystem for Windows](https://github.com/plugblockchain/plug-blockchain/wiki/Set-up-the-compiler-toolchain-environment-for-Windows)
 
 #### 2. Install and set up Rust
 
