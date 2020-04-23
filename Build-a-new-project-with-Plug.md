@@ -5,7 +5,7 @@ This guide shows you how to run a node in `development` mode. This mode is ideal
 
 #### 1. Clone it
 ```
-git@github.com:plugblockchain/plug-blockchain.git
+git clone https://github.com/plugblockchain/plug-blockchain.git
 ```
 
 #### 2. Build it
