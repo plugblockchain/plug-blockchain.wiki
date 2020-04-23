@@ -15,7 +15,7 @@
 
 (coming soon)
 * Attestation
-* Doughnut
+* [Doughnut](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
 * Generic Assests
 
 ***
