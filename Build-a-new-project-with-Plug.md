@@ -18,7 +18,7 @@ cargo build
 
 This will run the built Pl^g node, and store its database in the `/tmp/plug-test` folder - you will want to choose a different folder if you want to keep the chain data for later.
 ```
-../../target/debug/plug --chain=dev --base-path=/tmp/plug-test
+../../target/debug/plug --chain=dev --base-path=/tmp/plug-test --validator
 ```
 
 You should see something similar to:
