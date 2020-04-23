@@ -12,7 +12,7 @@ brew install openssl cmake llvm
 
 For Windows
 
-Follow [this guide provided by substrate.dev](https://substrate.dev/docs/en/overview/getting-started#getting-started-on-windows)
+* Follow [this guide provided by substrate.dev](https://substrate.dev/docs/en/overview/getting-started#getting-started-on-windows)
 
 #### 2. Install and set up Rust
 
