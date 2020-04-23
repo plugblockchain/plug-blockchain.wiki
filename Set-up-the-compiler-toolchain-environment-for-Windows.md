@@ -27,3 +27,4 @@ Selecting “Quick Edit Mode” allows you to paste by right-clicking the consol
 ```sudo apt install -y cmake pkg-config libssl-dev git gcc build-essential clang libclang-dev```
 
 Now your Linux is ready to install Rust.
+[Continue with Installation](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
