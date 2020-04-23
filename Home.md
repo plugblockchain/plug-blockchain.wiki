@@ -8,7 +8,7 @@ Use our templates to:
 * Establish wallets
 * Build your DApps
 
-Consider PL^G to be your infrastructure layer so you can spend more time concentrating on your specific applications. Our teams have developed easy to use code for you to download and adapt accordingly. With PL^G we give you one more step of flexibility and allow you to create your own environment.
+With PL^G as your infrastructure layer you can spend more time concentrating on your specific applications. Our teams have developed easy to use code for you to download and adapt accordingly.
 
 ### Where to start?
 
