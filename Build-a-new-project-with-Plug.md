@@ -1,3 +1,5 @@
+[Back](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
+
 This guide shows you how to run a node in `development` mode. This mode is ideal for testing and getting started with Pl^g, because it comes preconfigured with a bunch of test accounts with funds.
 
 
@@ -32,3 +34,4 @@ You should see something similar to:
 ```
 
 #### 4. Configure it!
+[Back](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
