@@ -12,7 +12,7 @@ Consider PL^G to be your infrastructure layer so you can spend more time concent
 
 ### Where to start?
 
-Follow our easy to use getting started guides to get your first blockchain node up and running.
+Follow our getting started guides to hit the ground running with your first blockchain node.
 
 * [Build a new project with Pl^g](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug)
 * [Send a message](https://github.com/plugblockchain/plug-blockchain/wiki/Send-a-message-to-your-blockchain)
