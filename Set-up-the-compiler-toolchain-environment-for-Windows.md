@@ -18,11 +18,11 @@ Now you should be able to use Ubuntu via the CLI. To access your HDD, use
 Note: To be able to “paste” commands into your Ubunto shell, right-click on the Windows border to open up a menu, select “Properties”, and tick “Use Ctrl+Shift+C/V as Copy/Paste”.
 Selecting “Quick Edit Mode” allows you to paste by right-clicking the console window.
 
-### 3. Update the native package manager:
+### 3. Update the native package manager
 
 ```sudo apt update```
 
-### 4. Install required tool-chain for Linux:
+### 4. Install required tool-chain for Linux
 
 ```sudo apt install -y cmake pkg-config libssl-dev git gcc build-essential clang libclang-dev```
 
