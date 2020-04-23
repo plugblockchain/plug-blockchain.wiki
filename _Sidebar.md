@@ -12,15 +12,17 @@
 
 **Pl^g Component Guides**
 
-* Attestation (coming soon)
-* Doughnut (coming soon)
-* Generic Assests (coming soon)
+(coming soon)
+* Attestation
+* Doughnut
+* Generic Assests
 
 ***
 
 **API Reference**
 
-* Writing a Runtime Module (coming soon)
+(coming soon)
+* Writing a Runtime Module
 
 ***
 
