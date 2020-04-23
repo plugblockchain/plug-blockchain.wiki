@@ -21,7 +21,7 @@ For Windows
 ```
 rustup default stable
 ```
-2. Install the following nightly toolchains:
+3. Install the following nightly toolchains:
 ```
 rustup install nightly
 rustup target add --toolchain=nightly wasm32-unknown-unknown
