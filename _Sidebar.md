@@ -1,3 +1,4 @@
+![Pl^g](https://www.poweredbyplug.com/wp-content/uploads/2019/05/plug_logo.png)
 * [home](https://github.com/plugblockchain/plug-blockchain/wiki)
 
 **Getting Started**
