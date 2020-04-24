@@ -16,10 +16,11 @@ cargo build -p node-template
 
 #### 3. Run it
 
-This will run the built Pl^g node, and store its database in the `/tmp/plug-test` folder - you will want to choose a different folder if you want to keep the chain data for later.
+This will run the built Pl^g node. The `purge-chain` command ensures the node runs a fresh blockchain ledger.
 
 The `--validator` and `--alice` flags set up the node as a development-chain authorised validator so that it will start producing blocks on its own.
 ```
+../../target/debug/node-template purge-chain
 ../../target/debug/node-template --chain=dev --base-path=/tmp/plug-test --validator --alice
 ```
 
@@ -67,6 +68,7 @@ Compile and run it again - this time the binary has changed to `awesome-node`
 
 ```
 cargo build -p awesome-node
+../../target/debug/awesome-node purge-chain
 ../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator
 ```
 
