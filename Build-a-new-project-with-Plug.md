@@ -70,7 +70,7 @@ Compile and run it again - this time the binary has changed to `awesome-node`
 ```
 cargo build -p awesome-node
 ../../target/debug/awesome-node purge-chain
-../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator
+../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice
 ```
 
 You should now see your "Awesome node":
