@@ -40,7 +40,7 @@ You should see something similar to:
 Navigate to `node-template/node/src/main.rs`
 
 Change the `sc_cli::VersionInfo`:
-```
+```rust
 name: "Awesome Node",
 commit: env!("VERGEN_SHA_SHORT"),
 version: env!("CARGO_PKG_VERSION"),
