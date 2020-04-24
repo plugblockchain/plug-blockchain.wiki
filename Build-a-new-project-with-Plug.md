@@ -96,4 +96,6 @@ The node template has a few important files:
 * `node/Cargo.toml` - Contains the binary build configuration
 * `runtime/src/lib.rs` - This is where we configure many of the features of your Pl^g blockchain
 
-[Back](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)                  [Next: Sending message to your Blockchain](https://github.com/plugblockchain/plug-blockchain/wiki/Send-a-message-to-your-blockchain)
+[Back to Installing Dev Environment](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)                  
+
+[Next: Sending messages to your Blockchain](https://github.com/plugblockchain/plug-blockchain/wiki/Send-a-message-to-your-blockchain)
