@@ -36,4 +36,59 @@ You should see something similar to:
 ```
 
 #### 4. Configure it!
+
+Navigate to `node-template/node/src/main.rs`
+
+Change the `sc_cli::VersionInfo`:
+```
+name: "Awesome Node",
+commit: env!("VERGEN_SHA_SHORT"),
+version: env!("CARGO_PKG_VERSION"),
+executable_name: "awesome-node",
+author: "Peter Parker",
+description: "Node to run on the decentralised Awesome network",
+support_url: "support.awesome.io",
+copyright_start_year: 2099,
+```
+
+In the `node/Cargo.toml` file change the following:
+
+```toml
+[package]
+name = "awesome-node"
+
+[[bin]]
+name = "awesome-node"
+```
+
+Compile and run it again - this time the binary has changed to `awesome-node`
+
+```
+cargo build -p awesome-node
+../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator
+```
+
+You should now see your "Awesome node":
+
+```
+20xx-xx-xx 12:35:21 Awesome Node
+20xx-xx-xx 12:35:21   version 2.0.0-alpha.5-54c2032ff-x86_64-macos
+20xx-xx-xx 12:35:21   by Peter Parker, 2099-2020
+20xx-xx-xx 12:35:21 📋 Chain specification: Development
+20xx-xx-xx 12:35:21 🏷 Node name: womanly-activity-3970
+20xx-xx-xx 12:35:21 👤 Roles: AUTHORITY
+20xx-xx-xx 12:35:31 🔨 Initializing Genesis block/state (state: 0x2c98…8264, header-hash: 0x334b…c99f)
+20xx-xx-xx 12:35:31 Loading GRANDPA authority set from genesis on what appears to be first startup.
+20xx-xx-xx 12:35:31 Loaded block-time = 6000 milliseconds from genesis on first-launch
+20xx-xx-xx 12:35:31 📦 Highest known block at #0
+```
+
+#### 5. A brief tour of the node-template
+
+The node template has a few important files:
+
+* `node/src/main.rs` - This is where you configure binary details (like in step 4)
+* `node/Cargo.toml` - Contains the binary build configuration
+* `runtime/src/lib.rs` - This is where we configure many of the features of your Pl^g blockchain
+
 [Back](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
