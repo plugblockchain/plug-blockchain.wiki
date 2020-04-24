@@ -24,6 +24,7 @@ The `--validator` and `--alice` flags set up the node as a development-chain aut
 ../../target/debug/node-template --chain=dev --base-path=/tmp/plug-test --validator --alice
 ```
 You may have to replace the --base-path with a valid path on your OS.
+
 You should see something similar to:
 ```
 20xx-xx-xx 12:17:34 Substrate Node
