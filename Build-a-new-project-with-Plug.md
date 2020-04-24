@@ -98,4 +98,4 @@ The node template has a few important files:
 
 [Back to Installing Dev Environment](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)                  
 
-[Next: Sending messages to your Blockchain](https://github.com/plugblockchain/plug-blockchain/wiki/Send-a-message-to-your-blockchain)
+[Next: IO with your Blockchain](https://github.com/plugblockchain/plug-blockchain/wiki/Interact-with-the-blockchain-using-the-API)
