@@ -17,8 +17,9 @@ cargo build -p node-template
 #### 3. Run it
 
 This will run the built Pl^g node, and store its database in the `/tmp/plug-test` folder - you will want to choose a different folder if you want to keep the chain data for later.
+The `--validator` and `--alice` flags set up the node as a development-chain authorised validator so that it will start producing blocks on its own.
 ```
-../../target/debug/node-template --chain=dev --base-path=/tmp/plug-test --validator
+../../target/debug/node-template --chain=dev --base-path=/tmp/plug-test --validator --alice
 ```
 
 You should see something similar to:
