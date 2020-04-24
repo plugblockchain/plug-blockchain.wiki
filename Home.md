@@ -14,6 +14,6 @@ With PL^G as your infrastructure layer you can spend more time concentrating on 
 
 Follow our getting started guides to hit the ground running with your first blockchain node.
 
+* [Installing](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
 * [Build a new project with Pl^g](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug)
-* [Send a message](https://github.com/plugblockchain/plug-blockchain/wiki/Send-a-message-to-your-blockchain)
-* [Get data](https://github.com/plugblockchain/plug-blockchain/wiki/Get-data-from-your-blockchain)
+* [Using the API](https://github.com/plugblockchain/plug-blockchain/wiki/Interact-with-the-blockchain-using-the-API)
