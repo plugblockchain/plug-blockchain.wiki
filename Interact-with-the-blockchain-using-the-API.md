@@ -9,9 +9,9 @@ cd api-template
 yarn install
 ```
 
-Run your built node (see previous step if you haven't built a node yet)
+Run your built node (see previous step if you haven't built a node yet). This time, we will add the arguments `--unsafe-ws-external --ws-port=9944 --rpc-cors=all` which ensures that we can access the full API. This is not recommended for validator nodes on a full distributed blockchain; but it is fine for testing.
 ```
-../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice
+../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
 
 Run the default script:
