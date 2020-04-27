@@ -60,8 +60,38 @@ The encoded doughnut is a Uint8Array like this example:
 ]
 ```
 
-
-
 ## Send doughnut to blockchain
+
+### 1. Create a signed and encoded doughnut
+
+```js
+const Doughnut = require('plug-doughnut').Doughnut;
+
+const doughnut = Doughnut
+    .new(issuer, holder, expiry, not_before)
+    .add_domain('awesome_node', 0x00)
+    .sign(issuer_secrect_key)
+    .encode();
+
+```
+
+### 2. Add encoded doughnut in the extrinsics
+
+We do a normal balance transfer and add the encoded doughnut in the option parameter.
+
+```js
+// Create the API and wait until ready
+const api = await ApiPromise.create({
+  provider,
+  types: PlugRuntimeTypes.default
+});
+
+// Send transfer extrinsic with doughnut
+const options = { doughnut: doughnut.encode() };
+api.tx.balances
+  .transfer(keyring.bob.address, "1_500_000_000")
+  .signAndSend(keyring.alice, options);
+
+```
 
 ## Read domain through dispatch verifier
