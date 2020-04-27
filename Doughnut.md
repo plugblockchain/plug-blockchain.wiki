@@ -1,4 +1,4 @@
-## Using JS SDK to create a doughnut
+## Using Javascript SDK to create a doughnut
 
 Before using the JS SDK to exploring the doughnut, you need to add `plug-doughnut` into you project
 
