@@ -2,11 +2,13 @@
 
 Before using the JS SDK to exploring the doughnut, you need to add `plug-doughnut` into you project
 
+1. Install plug-doughnut
+
 ```js
 npm install plug-doughnut or yarn add plug-doughunut
 ```
 
-Create doughnut
+2. Create doughnut
 
 ```js
 const Doughnut = require('plug-doughnut').Doughnut;
@@ -23,7 +25,7 @@ const doughnut = Doughnut
 };
 ```
 
-Encode the doughnut
+3. Encode the doughnut
 
 ```js
 const encoded_doughnut = doughnut.encode();
