@@ -75,7 +75,7 @@ const doughnut = Doughnut
 
 ```
 
-### 2. Add encoded doughnut in the extrinsics
+### 2. Add encoded doughnut in the extrinsic
 
 We do a normal balance transfer and add the encoded doughnut in the option parameter.
 
@@ -88,10 +88,30 @@ const api = await ApiPromise.create({
 
 // Send transfer extrinsic with doughnut
 const options = { doughnut: doughnut.encode() };
-api.tx.balances
+const txHash = await api.tx.balances
   .transfer(keyring.bob.address, "1_500_000_000")
   .signAndSend(keyring.alice, options);
 
 ```
 
 ## Read domain through dispatch verifier
+
+In this part we are trying to show an example how to get the domains in the `verify_dispatch` function which is implemented in the plug-blockchain.
+
+In the [node-template](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/bin/node-template/runtime/src/lib.rs#L158) we define `DelegatedDispatchVerifier` as `DummyDispatchVerifier`.
+
+```rust
+type DelegatedDispatchVerifier = DummyDispatchVerifier<Self::Doughnut, Self::AccountId>;
+```
+
+So we can modify the [verify_dispatch](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/frame/support/src/additional_traits.rs#L104) function for DummyDispatchVerifier to print out the domains:
+
+```rust
+fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
+   ...
+}
+```
+
+After send the transfer extrinsic to the local node. We can see the output in the console log:
+
+[this is a sreenshot]
