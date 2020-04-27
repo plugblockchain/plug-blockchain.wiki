@@ -1,15 +1,17 @@
 ## Using Javascript SDK to create a doughnut
 
-Before using the JS SDK to exploring the doughnut, you need to add `plug-doughnut` into you project
+The following instructions will help you use the Javascript SDK to play with doughnut.
 
-1. Install plug-doughnut
+### 1. Install plug-doughnut
+
+Run `npm` or `yarn` command to install the package.
 
 ```js
 npm install plug-doughnut or yarn add plug-doughunut
 ```
 
-2. Create doughnut
-
+### 2. Create doughnut
+There has a initialise function to help you create a doughnut with necessary fields.
 ```js
 const Doughnut = require('plug-doughnut').Doughnut;
  
@@ -25,13 +27,24 @@ const doughnut = Doughnut
 };
 ```
 
-3. Encode the doughnut
+You can access the fields in the doughnut with getter functions:
+
+```js
+const issuer = doughnut.issuer;
+const holder = doughnut.holder;
+const expiry = doughnut.expiry;
+```
+
+### 3. Encode the doughnut
+
+There has a `encode` function to help you encode the doughnut object, and at the same time you can use `decode` function to recover the doughnut from encoded value.
 
 ```js
 const encoded_doughnut = doughnut.encode();
+const doughnut = Doughnut.decode(encoded_doughnut);
 ```
 
-The encoded doughnut is a Uint8Array:
+The encoded doughnut is a Uint8Array like this example:
 
 ```
 [
