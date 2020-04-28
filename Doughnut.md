@@ -9,9 +9,9 @@ For example, if `Alice` wants to let `Bob` use her account, but only to send tok
 * When `Bob` wants to send funds to `Charlie` with `Alice`'s account, `Bob` should attach the doughnut when signing and sending an extrinsic.
 
 This guide covers:
-* How to create a doughnut in your D'App using the Javascript SDK
-* How to send an encoded doughnut from your D'App to a Pl^g blockchain
-* How to write a `DispatchVerifier` hook on your blockchain to interpret a doughnut
+1. How to create a doughnut in your D'App using the Javascript SDK
+2. How to send an encoded doughnut from your D'App to a Pl^g blockchain
+3. How to write a `DispatchVerifier` hook on your blockchain to interpret a doughnut
 
 ## Using Javascript SDK to create a doughnut
 
@@ -19,28 +19,34 @@ The following instructions will help you use the Javascript SDK to play with dou
 
 ### 1. Install plug-doughnut
 
-Run `npm` or `yarn` command to install the package.
+Run `npm` or `yarn` command to install the `plug-doughnut` package.
 
-```js
+```bash
 npm install plug-doughnut or yarn add plug-doughunut
 ```
 
 ### 2. Create doughnut
-There has a initialise function to help you create a doughnut with necessary fields.
+Use the `Doughnut` builder pattern to create a doughnut with necessary fields. (Note: the `issuer` and `holder` should be set to the account public keys)
 ```js
 const Doughnut = require('plug-doughnut').Doughnut;
+const testingPairs = require('@polkadot/keyring/testingPairs');
+
+const keyring = testingPairs.default({ type: 'ed25519'});
  
-const issuer = new Uint8Array(32);
-const holder = new Uint8Array(32);
+const issuer = keyring.alice.publicKey;
+const issuer_private_key = keyring.alice.sign()
+const holder = keyring.bob.publicKey;
 const expiry = 100;
 const not_before = 1;
  
 const doughnut = Doughnut
     .new(issuer, holder, expiry, not_before)
     .add_payload_version(1)
-    .add_domain('cennznet', [1, 2, 3])
+    .add_domain('awesome', [1, 2, 3])
+    .sign(issuer_private_key)
 };
 ```
+For doughnuts to be valid, they must be signed by the `issuer`.
 
 You can access the fields in the doughnut with getter functions:
 
@@ -52,14 +58,16 @@ const expiry = doughnut.expiry;
 
 ### 3. Encode the doughnut
 
-There has a `encode` function to help you encode the doughnut object, and at the same time you can use `decode` function to recover the doughnut from encoded value.
+To send a doughnut, it must be encoded as a binary object. Doughnuts are encoded as `u8` arrays by using `doughnut.encode()`.
+
+Encoded doughnut binaries can be decoded into `Doughnut` objects using `Doughnut.decode([u8])`.
 
 ```js
 const encoded_doughnut = doughnut.encode();
 const doughnut = Doughnut.decode(encoded_doughnut);
 ```
 
-The encoded doughnut is a Uint8Array like this example:
+An encoded doughnut is a `Uint8Array`, for example:
 
 ```
 [
@@ -81,19 +89,18 @@ The encoded doughnut is a Uint8Array like this example:
 
 ```js
 const Doughnut = require('plug-doughnut').Doughnut;
-const domain = 'awesome_node';
+const domain = 'awesome';
 
 const doughnut = Doughnut
     .new(issuer, holder, expiry, not_before)
     .add_domain(domain, 0x00)
-    .sign(issuer_secrect_key)
+    .sign(issuer_private_key)
     .encode();
-
 ```
 
-### 2. Add encoded doughnut in the extrinsic
+### 2. Add the encoded doughnut to an extrinsic
 
-We do a normal balance transfer and add the encoded doughnut in the option parameter.
+We will do a `balances.transfer` and add the encoded doughnut in the option parameter.
 
 ```js
 // Create the API and wait until ready
@@ -104,9 +111,8 @@ const api = await ApiPromise.create({ provider, types });
 // Send transfer extrinsic with doughnut
 const options = { doughnut: doughnut.encode() };
 const txHash = await api.tx.balances
-  .transfer(keyring.bob.address, "1_500_000_000")
-  .signAndSend(keyring.alice, options);
-
+  .transfer(keyring.charlie.address, "1_500_000_000")
+  .signAndSend(keyring.bob, options);
 ```
 
 ## Get domain through dispatch verifier
