@@ -14,6 +14,11 @@ Run your built node (see previous step if you haven't built a node yet). This ti
 ../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
 
+If you want to know more about these parameters use:
+```
+../../target/debug/awesome-node --help
+```
+
 Run the default script:
 ```
 node index.js 
