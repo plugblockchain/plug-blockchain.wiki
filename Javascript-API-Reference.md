@@ -1,6 +1,6 @@
 ### <TODO> Introduction to JS API
 
-### <TODO>How to create a new JS API
+### How to create a new JS API
 Your JS API library can be injected into an API session from @polkadot/api in order to connect and transact with a Plug chain. 
 
 As an example, the "Plug types" contains additional data types required to use Doughnut. The codebase can be found here:[Plug API types](https://github.com/plugblockchain/plug-api-types)
@@ -17,7 +17,7 @@ The package is defined in package.json:
 }
 ```
 
-### <TODO>How to Import your JS API
+### How to Import your JS API
 To add your API as a dependency, add it to the package.json in your JS script:
 
 ```
@@ -49,9 +49,15 @@ async function main() {
 
 Now you can make calls to your API library using the ```api``` object.
 
+```
+const [chain, nodeName, nodeVersion] = await Promise.all([
+    api.rpc.system.chain(),
+    api.rpc.system.name(),
+    api.rpc.system.version(),
+  ]);
+```
 
-
-### Using Doughnut in JS API
+### Example: Using Doughnut
 #### Creating Doughnuts
 You can create a signed and encoded doughnut:
 
