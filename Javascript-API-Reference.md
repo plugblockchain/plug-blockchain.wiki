@@ -5,7 +5,7 @@
 ### <TODO>How to Import your JS API
 
 ### Using Doughnut in JS API
-#### How to create Doughnuts
+#### Creating Doughnuts
 You can create a signed and encoded doughnut:
 
 ```
@@ -20,7 +20,7 @@ const doughnut = Doughnut
 ```
 
 
-#### How to attach Doughnuts to Extrinsic calls
+#### Attaching Doughnuts to Extrinsic calls
 You can add the encoded doughnut to the extrinsic call.
 This example creates a normal balance transfer with the encoded doughnut added in the `option` parameter.
 
