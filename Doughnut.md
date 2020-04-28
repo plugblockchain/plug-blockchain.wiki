@@ -119,9 +119,7 @@ fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Res
 }
 ```
 
-After send the transfer extrinsic to the local node. We can see the output in the console log:
-
-[this is a sreenshot]
+After send the transfer extrinsic to the local node. We can see the output in the console log.
 
 ## Config permission domain
 
