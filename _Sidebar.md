@@ -12,10 +12,9 @@
 
 **Pl^g Component Guides**
 
-(coming soon)
-* Attestation
+* [Attestation](https://github.com/plugblockchain/plug-blockchain/wiki/Attestation)
 * [Doughnut](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
-* Generic Assests
+* Generic Assets (coming soon)
 
 ***
 
