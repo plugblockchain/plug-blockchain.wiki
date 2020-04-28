@@ -112,5 +112,3 @@ api.tx.attestation.setClaim(
   '0x0000000000000000000000000000000000000000000000000000000000010000'
 )
 ```
-
-The reason for using stringified integers rather than numbers is to get away from Javascript's number typing system.
