@@ -1,6 +1,6 @@
 The Attestation protocol provides an on-chain claim registry that aims to make sharing attested identity claims simple and cost efficient.
 
-## Key Features
+### Key Features
 
 * Verify identity without exposing the user’s personal identifiable information
 * Attested claims are easily queried and shared between parties
