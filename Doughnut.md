@@ -1,3 +1,18 @@
+Doughnuts are Proofs of Delegation between two or more cryptographic keypairs. Doughnuts let us prove that one address delegates something to another address.
+
+For example, if `Alice` wants to let `Bob` use her account, but only to send tokens to `Charlie`. This could be achieved using a doughnut by doing the following:
+* `Alice` creates a doughnut which sets:
+  * `Alice` as the issuer
+  * `Bob` as the holder
+  * Sending funds to `Charlie` as a rule in the permission domain
+* `Alice` signs the doughnut and gives it to `Bob`
+* When `Bob` wants to send funds to `Charlie` with `Alice`'s account, `Bob` should attach the doughnut when signing and sending an extrinsic.
+
+This guide covers:
+* How to create a doughnut in your D'App using the Javascript SDK
+* How to send an encoded doughnut from your D'App to a Pl^g blockchain
+* How to write a `DispatchVerifier` hook on your blockchain to interpret a doughnut
+
 ## Using Javascript SDK to create a doughnut
 
 The following instructions will help you use the Javascript SDK to play with doughnut.
