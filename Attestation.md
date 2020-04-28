@@ -56,7 +56,7 @@ construct_runtime!(
         UncheckedExtrinsic = UncheckedExtrinsic
     {
         // ...
-        Attestation: prml_attestaion::{Module, Call, Storage, Event<T>},
+        Attestation: prml_attestation::{Module, Call, Storage, Event<T>},
     }
 );
 ```
@@ -67,8 +67,8 @@ Save and close the `lib.rs` file.
 
 ```
 cargo build -p awesome-node
-../../target/debug/awesome-node purge-chain
-../../target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice
+.target/debug/awesome-node purge-chain
+./target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
 
 ## Accessing Attestation with the API
