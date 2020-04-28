@@ -155,7 +155,7 @@ After sending the transfer extrinsic to the local node. We should see the follow
 awesome domain's value: 0
 ```
 
-### 2. Configuring the permission domain to allow transactions
+### 2. Configuring the permission domain to block/allow transactions
 
 We can set a permission domain specific for our `awesome_node` in the `DelegatedDispatchVerifier` implementation for DummyDispatchVerifier. Only doughnuts containing the `awesome` domain will be verified.
 
