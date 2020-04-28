@@ -20,8 +20,7 @@
 
 **Advanced Topics**
 
-(coming soon)
-* Writing a Runtime Module
+* [Writing a Runtime Module](https://github.com/plugblockchain/plug-blockchain/wiki/Writing-a-runtime-module)
 
 ***
 
