@@ -145,4 +145,4 @@ impl<D: PlugDoughnutApi, A: Parameter> DelegatedDispatchVerifier for DummyDispat
 }
 ```
 
-We can try to send same kind of transactions included doughnut with different domains. Only doughnut contains permission domain: `domain: "awesome_node"` will be verified and the transaction could be processed successfully
+We can try to send same kind of transactions included doughnut with different domains. Only doughnut contains permission domain: `domain: "awesome_node"` could be verified and the transaction could be processed successfully
