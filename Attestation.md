@@ -1,5 +1,7 @@
 The Attestation protocol provides an on-chain claim registry that aims to make sharing attested identity claims simple and cost efficient.
 
+Claims are made by an issuer (an address) about a holder (an address) regarding a topic (e.g. a passport document) with a value.
+
 ### Key Features
 
 * Verify identity without exposing the user’s personal identifiable information
@@ -77,8 +79,8 @@ The javascript API provides the following interfaces
 
 ```node
 /// Extrinsics
-api.tx.attestation.setClaim(holder, topic, value);
-api.tx.attestation.removeClaim(holder, topic);
+api.tx.attestation.setClaim(holder, topic, value)
+api.tx.attestation.removeClaim(holder, topic)
 
 /// Queries
 /// - Gives a list of `issuers` who have made claims about a `holder`
@@ -93,16 +95,22 @@ api.query.attestation.values(holder, issuer, topic);
 
 Both `topics` and `values` are represented as U256 - which is a container for up to 32-bytes of data. 
 
-How this data is encoded and used is up to the D'App developers to determine. One sensible encoding scheme is to encode `topics` and `values` as utf-8 strings with 32 characters, and zero pad (`/0`) unused characters.
+How this data is encoded and used is up to the D'App developers to determine. Some sensible encoding schemes are:
+* to encode `topics` and `values` as utf-8 strings with 32 characters, and zero pad (`/0`) unused characters.
+* encode `values` as a hash of an off-chain document
 
 When sending these values over the API, they should be sent as stringified integers.
 For example, if:
-* the `topic` is 0x0000000000000000000000000000000000000000000000000000000000000100
-* the `value` is 0x0000000000000000000000000000000000000000000000000000000000010000
+* the `topic` is `0x0000000000000000000000000000000000000000000000000000000000000100`
+* the `value` is `0x0000000000000000000000000000000000000000000000000000000000010000`
 
 Then the claim should be sent as:
 ```node
-api.tx.attestation.setClaim(holder, '256', '65536');
+api.tx.attestation.setClaim(
+  holder, 
+  '0x0000000000000000000000000000000000000000000000000000000000000100', 
+  '0x0000000000000000000000000000000000000000000000000000000000010000'
+)
 ```
 
 The reason for using stringified integers rather than numbers is to get away from Javascript's number typing system.
