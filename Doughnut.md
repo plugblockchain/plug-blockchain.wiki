@@ -108,14 +108,41 @@ So we can modify the [verify_dispatch](https://github.com/plugblockchain/plug-bl
 
 ```rust
 use sp_runtime::{Doughnut, DoughnutV0};
+use log::{trace};
 
 fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
     let doughnut = DoughnutV0::try_from(doughnut.clone()).unwrap();
     let domain = doughnut.get_domain("awesome_node").unwrap()[0];
-    println!("awesome_node domain's value: {}", domain);
+    trace!("awesome_node domain's value: {}", domain);
+
+    Ok(());
 }
 ```
 
 After send the transfer extrinsic to the local node. We can see the output in the console log:
 
 [this is a sreenshot]
+
+## Config permission domain
+
+We can set a permission domain specific for our `awesome_node` in the `DelegatedDispatchVerifier` implementation for DummyDispatchVerifier. Only doughnut contains `awesome_node` domain will be verified.
+
+```rust
+impl<D: PlugDoughnutApi, A: Parameter> DelegatedDispatchVerifier for DummyDispatchVerifier<D, A> {
+	type Doughnut = D;
+	type AccountId = A;
+
+        // The doughnut permission domain it verifies
+	const DOMAIN: &'static str = "awesome_node";
+
+	fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
+            let doughnut = DoughnutV0::try_from(doughnut.clone()).unwrap();
+            let domain = doughnut.get_domain(Self::DOMAIN).ok_or("Doughnut does not grant permission for awesome_node domain")?;
+            trace!("Permission domain for awesome_node is verified, domain value: {}", domain);
+
+            Ok(());
+        }
+}
+```
+
+We can try to send same kind of transactions included doughnut with different domains. Only doughnut contains permission domain: `domain: "awesome_node"` will be verified and the transaction could be processed successfully
