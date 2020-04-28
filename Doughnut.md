@@ -114,37 +114,50 @@ const txHash = await api.tx.balances
   .transfer(keyring.charlie.address, "1_500_000_000")
   .signAndSend(keyring.bob, options);
 ```
+## Interpreting Doughnuts on the Pl^g Blockchain
 
-## Get domain through dispatch verifier
+The following sections assume we have completed the [Build a New Project with Pl^g Getting Started Guide](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug).
 
-In this part we are trying to show an example how to get the domains in the `verify_dispatch` function which is implemented in the plug-blockchain.
+### 1. Get domain through dispatch verifier
 
-In the [node-template](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/bin/node-template/runtime/src/lib.rs#L158) we define `DelegatedDispatchVerifier` as `DummyDispatchVerifier`.
+Doughnuts contain permission domains so that they can be used across many applications. For example, if `Alice` wants to enable permission for `Bob` to use her account in both `"cennznet"` and `"awesome"` blockchains, then `Alice` will need to add both permission domains to the doughnut. In our example, we will only add the permission domain for the `"awesome"` blockchain.
+
+When a doughnut is sent with an extrinsic to the blockchain, it is passed to a `verify_dispatch` function along with:
+* The name of the runtime module called (eg/ `"balances"`)
+* The name of the method called (eg/ `"transfer"`)
+* A list of arguments passed (eg/ `[ charlie_pub_key, 1_500_000_000 ]`) 
+
+First, we will look at how to check the doughnut domains in the `verify_dispatch` function which is implemented in the plug-blockchain.
+
+In [`node-template/runtime/src/lib.rs`](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/bin/node-template/runtime/src/lib.rs#L158) we define the `DelegatedDispatchVerifier` as `DummyDispatchVerifier`.
 
 ```rust
 type DelegatedDispatchVerifier = DummyDispatchVerifier<Self::Doughnut, Self::AccountId>;
 ```
 
-So we can modify the [verify_dispatch](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/frame/support/src/additional_traits.rs#L104) function for DummyDispatchVerifier to print out the domains:
+For a production application, we would define our own `DispatchVerifier` (maybe `AwesomeDispatchVerifier`); but for this example, we will modify the [verify_dispatch](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/frame/support/src/additional_traits.rs#L104) function for the `DummyDispatchVerifier` in `frame/support/src/additional_traits.rs` to print out the domain data:
 
 ```rust
 use sp_runtime::{Doughnut, DoughnutV0};
 use log::{trace};
 
-fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
+fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str, args: Vec::<(&str, &dyn Any)>) -> Result<(), &'static str> {
     let doughnut = DoughnutV0::try_from(doughnut.clone()).unwrap();
-    let domain = doughnut.get_domain("awesome_node").unwrap()[0];
-    trace!("awesome_node domain's value: {}", domain);
+    let domain = doughnut.get_domain("awesome").unwrap()[0];
+    trace!("awesome domain's value: {}", domain);
 
     Ok(());
 }
 ```
 
-After send the transfer extrinsic to the local node. We can see the output in the console log.
+After sending the transfer extrinsic to the local node. We should see the following output in the console log:
+```
+awesome domain's value: 0
+```
 
-## Config permission domain
+### 2. Configuring the permission domain to allow transactions
 
-We can set a permission domain specific for our `awesome_node` in the `DelegatedDispatchVerifier` implementation for DummyDispatchVerifier. Only doughnut contains `awesome_node` domain will be verified.
+We can set a permission domain specific for our `awesome_node` in the `DelegatedDispatchVerifier` implementation for DummyDispatchVerifier. Only doughnuts containing the `awesome` domain will be verified.
 
 ```rust
 impl<D: PlugDoughnutApi, A: Parameter> DelegatedDispatchVerifier for DummyDispatchVerifier<D, A> {
@@ -152,9 +165,9 @@ impl<D: PlugDoughnutApi, A: Parameter> DelegatedDispatchVerifier for DummyDispat
 	type AccountId = A;
 
         // The doughnut permission domain it verifies
-	const DOMAIN: &'static str = "awesome_node";
+	const DOMAIN: &'static str = "awesome";
 
-	fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
+	fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str, args: Vec::<(&str, &dyn Any)>) -> Result<(), &'static str> {
             let doughnut = DoughnutV0::try_from(doughnut.clone()).unwrap();
             let domain = doughnut.get_domain(Self::DOMAIN).ok_or("Doughnut does not grant permission for awesome_node domain")?;
             trace!("Permission domain for awesome_node is verified, domain value: {}", domain);
@@ -164,4 +177,4 @@ impl<D: PlugDoughnutApi, A: Parameter> DelegatedDispatchVerifier for DummyDispat
 }
 ```
 
-We can try to send same kind of transactions included doughnut with different domains. Only doughnut contains permission domain: `domain: "awesome_node"` would be verified and the transaction could be processed successfully
+Try sending transactions with and without the `awesome` domain included. Only doughnuts which contain `domain: "awesome"` will be processed successfully.
