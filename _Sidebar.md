@@ -20,7 +20,7 @@
 
 **Advanced Topics**
 
-* Javascript API Reference
+* [Javascript API Reference](https://github.com/plugblockchain/plug-blockchain/wiki/Javascript-API-Reference)
 * [Writing a Runtime Module](https://github.com/plugblockchain/plug-blockchain/wiki/Writing-a-runtime-module)
 
 ***
