@@ -1,11 +1,11 @@
-# <TODO> Introduction to JS API
+### <TODO> Introduction to JS API
 
-# <TODO>How to create a new JS API
+### <TODO>How to create a new JS API
 
-# <TODO>How to Import your JS API
+### <TODO>How to Import your JS API
 
-# Using Doughnut in JS API
-## How to create Doughnuts
+### Using Doughnut in JS API
+#### How to create Doughnuts
 You can create a signed and encoded doughnut:
 
 ```
@@ -20,7 +20,7 @@ const doughnut = Doughnut
 ```
 
 
-## How to attach Doughnuts to Extrinsic calls
+#### How to attach Doughnuts to Extrinsic calls
 You can add the encoded doughnut to the extrinsic call.
 This example creates a normal balance transfer with the encoded doughnut added in the `option` parameter.
 
@@ -38,7 +38,7 @@ const txHash = await api.tx.balances
 ```
 
 
-# Reference:
+### Reference:
 [Using Doughnut with Plug](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
 
 [Polkadot API reference](https://polkadot.js.org/api/start/)
