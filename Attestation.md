@@ -68,7 +68,7 @@ Save and close the `lib.rs` file.
 ```
 cargo build -p awesome-node
 .target/debug/awesome-node purge-chain
-./target/debug/awesome-node --chain=dev --base-path=/tmp/awesome-test --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
+./target/debug/awesome-node --chain=dev --validator --alice --unsafe-ws-external --ws-port=9944 --rpc-cors=all
 ```
 
 ## Accessing Attestation with the API
