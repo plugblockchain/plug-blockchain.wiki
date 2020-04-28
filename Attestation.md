@@ -77,30 +77,32 @@ The javascript API provides the following interfaces
 
 ```node
 /// Extrinsics
-api.tx.cennzxSpot.buyAsset(recipient, assetToSell, assetToBuy, buyAmount, maximumSell);
-api.tx.cennzxSpot.sellAsset(recipient, assetToSell, assetToBuy, sellAmount, minimumBuy);
-api.tx.cennzxSpot.addLiquidity(assetId, minimumLiqudityToBuy, maximumAssetToPlace, coreAssetToPlace);
-api.tx.cennzxSpot.removeLiquidity(assetId, liquidityToWithdraw, minimumAssetToWithdraw, minimumCoreAssetToWithdraw);
+api.tx.attestation.setClaim(holder, topic, value);
+api.tx.attestation.removeClaim(holder, topic);
 
-/// RPC Calls
-api.rpc.cennzxSpot.buyPrice(assetToBuy, buyAmount, assetToSell);
-api.rpc.cennzxSpot.sellAsset(assetToSell, sellAmount, assetToBuy);
-api.rpc.cennzxSpot.liquidityValue(account, exchangeAsset);
-api.rpc.cennzxSpot.liquidityPrice(exchangeAsset, liquidityAmount);
+/// Queries
+/// - Gives a list of `issuers` who have made claims about a `holder`
+api.query.attestation.issuers(holder); 
+/// - Gives a list of `topics` and `issuer` has claimed about a `holder`
+api.query.attestation.topics(holder, issuer);
+/// - Gives the claim made on a `topic` by an `issuer` about a `holder`
+api.query.attestation.values(holder, issuer, topic);
 ```
 
-_Note: if the calling account should always receive the traded token, we can set recipient to `null`:_
+### About topics and values
 
+Both `topics` and `values` are represented as U256 - which is a container for up to 32-bytes of data. 
+
+How this data is encoded and used is up to the D'App developers to determine. One sensible encoding scheme is to encode `topics` and `values` as utf-8 strings with 32 characters, and zero pad (`/0`) unused characters.
+
+When sending these values over the API, they should be sent as stringified integers.
+For example, if:
+* the `topic` is 0x0000000000000000000000000000000000000000000000000000000000000100
+* the `value` is 0x0000000000000000000000000000000000000000000000000000000000010000
+
+Then the claim should be sent as:
 ```node
-api.tx.cennzxSpot.buyAsset(null, assetToSell, assetToBuy, buyAmount, maximumSell);
+api.tx.attestation.setClaim(holder, '256', '65536');
 ```
 
-To pay transaction fees in a nominated asset through the CENNZX Spot exchange, we can use a "transaction payment" object:
-```node
-import {generateTransactionPayment} from '@cennznet/types/runtime/transaction-payment/TransactionPayment';
-// ...
-const transactionPayment = generateTransactionPayment({tip:0, assetId:CENNZ, maxPayment});
-const unsub = await api.tx.genericAsset.transfer(CENNZ, bob.address, 10000)
-  .signAndSend(alice,  {transactionPayment}, (result) => {
-// ...etc
-```
+The reason for using stringified integers rather than numbers is to get away from Javascript's number typing system.
