@@ -66,10 +66,11 @@ The encoded doughnut is a Uint8Array like this example:
 
 ```js
 const Doughnut = require('plug-doughnut').Doughnut;
+const domain = 'awesome_node';
 
 const doughnut = Doughnut
     .new(issuer, holder, expiry, not_before)
-    .add_domain('awesome_node', 0x00)
+    .add_domain(domain, 0x00)
     .sign(issuer_secrect_key)
     .encode();
 
@@ -81,10 +82,9 @@ We do a normal balance transfer and add the encoded doughnut in the option param
 
 ```js
 // Create the API and wait until ready
-const api = await ApiPromise.create({
-  provider,
-  types: PlugRuntimeTypes.default
-});
+const provider = new WsProvider("ws://localhost:9944");
+const types = PlugRuntimeTypes.default;
+const api = await ApiPromise.create({ provider, types });
 
 // Send transfer extrinsic with doughnut
 const options = { doughnut: doughnut.encode() };
@@ -94,7 +94,7 @@ const txHash = await api.tx.balances
 
 ```
 
-## Read domain through dispatch verifier
+## Get domain through dispatch verifier
 
 In this part we are trying to show an example how to get the domains in the `verify_dispatch` function which is implemented in the plug-blockchain.
 
@@ -107,8 +107,12 @@ type DelegatedDispatchVerifier = DummyDispatchVerifier<Self::Doughnut, Self::Acc
 So we can modify the [verify_dispatch](https://github.com/plugblockchain/plug-blockchain/blob/54c2032ff210824976823220c4f5ea0d0390323e/frame/support/src/additional_traits.rs#L104) function for DummyDispatchVerifier to print out the domains:
 
 ```rust
+use sp_runtime::{Doughnut, DoughnutV0};
+
 fn verify_dispatch(doughnut: &Self::Doughnut, module: &str, method: &str) -> Result<(), &'static str> {
-   ...
+    let doughnut = DoughnutV0::try_from(doughnut.clone()).unwrap();
+    let domain = doughnut.get_domain("awesome_node").unwrap()[0];
+    println!("awesome_node domain's value: {}", domain);
 }
 ```
 
