@@ -1,4 +1,8 @@
-### <TODO> Introduction to JS API
+### Introduction to JS API
+As you develop new features for your own blockchain, you will want to add additional functions and interfaces that allow new interaction to your chain. This can be done by:
+1. Creating and defining your own JS API packages, then
+2. Import your packages into your JS script and use them to interacts with your blockchain.
+
 
 ### How to create a new JS API
 Your JS API library can be injected into an API session from @polkadot/api in order to connect and transact with a Plug chain. 
