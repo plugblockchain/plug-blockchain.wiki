@@ -37,5 +37,3 @@ const txHash = await api.tx.balances
 ```
 
 For a more detailed guide see [using Doughnut with Pl^g](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
-
-
