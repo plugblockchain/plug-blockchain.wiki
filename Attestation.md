@@ -66,6 +66,7 @@ construct_runtime!(
 Save and close the `lib.rs` file.
 
 ### Build it and Run it!
+Macros within the Plug codebase will automatically generate a new version of JS API, which has the attestation module added.
 
 ```
 cargo build -p awesome-node
