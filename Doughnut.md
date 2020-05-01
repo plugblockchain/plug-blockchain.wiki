@@ -28,23 +28,24 @@ npm install plug-doughnut or yarn add plug-doughunut
 ### 2. Create doughnut
 Use the `Doughnut` builder pattern to create a doughnut with necessary fields. (Note: the `issuer` and `holder` should be set to the account public keys)
 ```js
-const Doughnut = require('plug-doughnut').Doughnut;
-const testingPairs = require('@polkadot/keyring/testingPairs');
+  // Doughnut THINGs
+  const Doughnut = require('plug-doughnut').Doughnut;
+  const testingPairs = require('@polkadot/keyring/testingPairs');
 
-const keyring = testingPairs.default({ type: 'ed25519'});
- 
-const issuer = keyring.alice.publicKey;
-const issuer_private_key = keyring.alice.sign()
-const holder = keyring.bob.publicKey;
-const expiry = 100;
-const not_before = 1;
- 
-const doughnut = Doughnut
+  const keyring = testingPairs.default({ type: 'ed25519'});
+	 
+  const issuer = keyring.alice.publicKey;
+  const issuer_private_key = keyring.alice.sign();
+  const holder = keyring.bob.publicKey;
+  const expiry = 100;
+  const not_before = 1;
+
+  const doughnut = Doughnut
     .new(issuer, holder, expiry, not_before)
-    .add_payload_version(1)
-    .add_domain('awesome', [1, 2, 3])
-    .sign(issuer_private_key)
-};
+	.add_payload_version(1)
+	.add_domain('awesome', [1, 2, 3]);
+  const signature = keyring.alice.sign(doughnut.payload());
+  doughnut.add_signature(signature);
 ```
 For doughnuts to be valid, they must be signed by the `issuer`.
 
@@ -92,10 +93,13 @@ const Doughnut = require('plug-doughnut').Doughnut;
 const domain = 'awesome';
 
 const doughnut = Doughnut
-    .new(issuer, holder, expiry, not_before)
-    .add_domain(domain, 0x00)
-    .sign(issuer_private_key)
-    .encode();
+  .new(issuer, holder, expiry, not_before)
+  .add_payload_version(1)
+  .add_domain('awesome', [1, 2, 3]);
+const signature = keyring.alice.sign(doughnut.payload());
+doughnut.add_signature(signature);
+
+const encoded_doughnut = doughnut.encode();
 ```
 
 ### 2. Add the encoded doughnut to an extrinsic
@@ -111,7 +115,7 @@ const api = await ApiPromise.create({ provider, types });
 // Send transfer extrinsic with doughnut
 const options = { doughnut: doughnut.encode() };
 const txHash = await api.tx.balances
-  .transfer(keyring.charlie.address, "1_500_000_000")
+  .transfer(keyring.charlie.address, 1500000000)
   .signAndSend(keyring.bob, options);
 ```
 ## Interpreting Doughnuts on the Pl^g Blockchain
