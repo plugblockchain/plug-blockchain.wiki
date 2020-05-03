@@ -7,11 +7,11 @@ They provide interfaces for:
 
 ## Getting started
 
-Pl^g is built on top of Substrate, which provide excellent documentation for writing runtime modules. Possibly the best tutorial for writing a runtime module can be found in the:
+PL^G is built on top of Substrate, which provide excellent documentation for writing runtime modules. Possibly the best tutorial for writing a runtime module can be found in the:
 * [Substrate Collectable's Workshop](https://www.shawntabrizi.com/substrate-collectables-workshop/#/) by Shaun Tabrizi. 
 
-If you have followed the [Pl^g Getting Started Guides](https://github.com/plugblockchain/plug-blockchain/wiki/Installing), you should be able start at [#1 Basics](https://www.shawntabrizi.com/substrate-collectables-workshop/#/1/introduction).
+If you have followed the [PL^G Getting Started Guides](https://github.com/plugblockchain/plug-blockchain/wiki/Installing), you should be able start at [#1 Basics](https://www.shawntabrizi.com/substrate-collectables-workshop/#/1/introduction).
 
-## Pl^g Template Module
+## PL^G Template Module
 
 Once you are confident in writing your own Runtime Module, the template module located at `bin/node-template/pallets/template` provides all of the necessary scaffolding to get started.
