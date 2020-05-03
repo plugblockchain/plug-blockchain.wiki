@@ -10,7 +10,7 @@ For example, if `Alice` wants to let `Bob` use her account, but only to send tok
 
 This guide covers:
 1. How to create a doughnut in your D'App using the Javascript SDK
-2. How to send an encoded doughnut from your D'App to a Pl^g blockchain
+2. How to send an encoded doughnut from your D'App to a PL^G blockchain
 3. How to write a `DispatchVerifier` hook on your blockchain to interpret a doughnut
 
 ## Using Javascript SDK to create a doughnut
@@ -118,9 +118,9 @@ const txHash = await api.tx.balances
   .transfer(keyring.charlie.address, 1500000000)
   .signAndSend(keyring.bob, options);
 ```
-## Interpreting Doughnuts on the Pl^g Blockchain
+## Interpreting Doughnuts on the PL^G Blockchain
 
-The following sections assume we have completed the [Build a New Project with Pl^g Getting Started Guide](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug).
+The following sections assume we have completed the [Build a New Project with PL^G Getting Started Guide](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug).
 
 ### 1. Get domain through dispatch verifier
 
