@@ -1,4 +1,4 @@
-The Pl^g blockchain features a rich API for developing your D'App.
+The PL^G blockchain features a rich API for developing your D'App.
 
 The easiest way to get started is to follow our [API getting started guide](https://github.com/plugblockchain/plug-blockchain/wiki/Interact-with-the-blockchain-using-the-API)
 
@@ -16,7 +16,7 @@ const api = await ApiPromise.create({
 The object needs:
 * The websocket `provider` (for testing locally, the default is `ws://localhost:9944`)
 * Specific runtime types used by your application
-  * As new runtime modules are added to your Pl^g blockchain, you may need to add more types here.
+  * As new runtime modules are added to your PL^G blockchain, you may need to add more types here.
 
 The imports required to build the API object are:
 ```node
@@ -26,7 +26,7 @@ import PlugRuntimeTypes from '@plugnet/plug-api-types';
 
 ### Sending Extrinsics with Doughnut
 
-One of the key features of Pl^g is delegated dispatch calls. This allows `Bob` to give `Alice` permissions using `Bob's` account.
+One of the key features of PL^G is delegated dispatch calls. This allows `Bob` to give `Alice` permissions using `Bob's` account.
 
 When sending an extrinsic, doughnuts are attached when signing:
 
@@ -36,4 +36,4 @@ const txHash = await api.tx.balances
   .signAndSend(keyring.alice, {doughnut: encoded_doughnut});
 ```
 
-For a more detailed guide see [using Doughnut with Pl^g](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
+For a more detailed guide see [using Doughnut with PL^G](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
