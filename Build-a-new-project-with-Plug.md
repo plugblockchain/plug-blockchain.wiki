@@ -1,6 +1,6 @@
 [<- Back to Installing Dev Environment](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
 
-This guide shows you how to run a node in `development` mode. This mode is ideal for testing and getting started with Pl^g, because it comes preconfigured with a bunch of test accounts with funds.
+This guide shows you how to run a node in `development` mode. This mode is ideal for testing and getting started with PL^G, because it comes preconfigured with a bunch of test accounts with funds.
 
 
 #### 1. Clone it
@@ -16,7 +16,7 @@ cargo build -p node-template
 
 #### 3. Run it
 
-This will run the built Pl^g node. The `purge-chain` command ensures the node runs a fresh blockchain ledger.
+This will run the built PL^G node. The `purge-chain` command ensures the node runs a fresh blockchain ledger.
 
 The `--validator` and `--alice` flags set up the node as a development-chain authorised validator so that it will start producing blocks on its own.
 ```
@@ -94,7 +94,7 @@ The node template has a few important files:
 
 * `node/src/main.rs` - This is where you configure binary details (like in step 4)
 * `node/Cargo.toml` - Contains the binary build configuration
-* `runtime/src/lib.rs` - This is where we configure many of the features of your Pl^g blockchain
+* `runtime/src/lib.rs` - This is where we configure many of the features of your PL^G blockchain
 
 [Back to Installing Dev Environment](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)                  
 
