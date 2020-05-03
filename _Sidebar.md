@@ -1,16 +1,16 @@
-[![Pl^g](https://www.poweredbyplug.com/wp-content/uploads/2019/05/plug_logo.png)](https://github.com/plugblockchain/plug-blockchain/wiki)
+[![PL^G](https://www.poweredbyplug.com/wp-content/uploads/2019/05/plug_logo.png)](https://github.com/plugblockchain/plug-blockchain/wiki)
 
 ***
 
 **Getting Started**
 
 * [Installing](https://github.com/plugblockchain/plug-blockchain/wiki/Installing)
-* [Build a new project with Pl^g](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug)
+* [Build a new project with PL^G](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug)
 * [Using the API](https://github.com/plugblockchain/plug-blockchain/wiki/Interact-with-the-blockchain-using-the-API)
 
 ***
 
-**Pl^g Component Guides**
+**PL^G Component Guides**
 
 * [Attestation](https://github.com/plugblockchain/plug-blockchain/wiki/Attestation)
 * [Doughnut](https://github.com/plugblockchain/plug-blockchain/wiki/Doughnut)
@@ -27,4 +27,4 @@
 
 **External Links**
 
-* [Powered by Pl^g](https://www.poweredbyplug.com/)
+* [Powered by PL^G](https://www.poweredbyplug.com/)
