@@ -87,9 +87,9 @@ api.tx.attestation.removeClaim(holder, topic)
 /// - Gives a list of `issuers` who have made claims about a `holder`
 api.query.attestation.issuers(holder); 
 /// - Gives a list of `topics` and `issuer` has claimed about a `holder`
-api.query.attestation.topics(holder, issuer);
+api.query.attestation.topics([holder, issuer]);
 /// - Gives the claim made on a `topic` by an `issuer` about a `holder`
-api.query.attestation.values(holder, issuer, topic);
+api.query.attestation.values([holder, issuer, topic]);
 ```
 
 ### About topics and values
