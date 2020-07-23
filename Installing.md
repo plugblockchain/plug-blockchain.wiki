@@ -27,6 +27,6 @@ rustup install nightly
 rustup target add --toolchain=nightly wasm32-unknown-unknown
 ```
 
-[Next: Building a new Project with Plug->](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-Plug)
+[Next: Building a new Project with Plug->](https://github.com/plugblockchain/plug-blockchain/wiki/Build-a-new-project-with-PL%5EG)
 
 
