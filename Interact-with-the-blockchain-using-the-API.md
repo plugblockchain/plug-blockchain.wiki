@@ -77,7 +77,7 @@ console.log(`Alice is transferring 1_500_000_000 to Bob`);
 
 // Sign and send a transfer from Alice to Bob
 const txHash = await api.tx.balances
-  .transfer(keyring.bob.address, "1_500_000_000")
+  .transfer(keyring.bob.address, 1_500_000_000)
   .signAndSend(keyring.alice);
 
 // Show the hash
