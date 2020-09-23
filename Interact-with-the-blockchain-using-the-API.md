@@ -4,7 +4,7 @@ Install Node.js (`>=10.16.3`) and Yarn (`>= 1.19.0`).
 
 Clone the api template project and configure it
 ```
-git clone https://github.com/plugblockchain/api-template.git
+git clone -b 1.0.0-rc4.2 https://github.com/plugblockchain/api-template.git
 cd api-template
 yarn install
 ```
